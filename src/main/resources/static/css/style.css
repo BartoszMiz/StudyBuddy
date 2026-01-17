@@ -1,4 +1,4 @@
-/* ===== Global ===== */
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
@@ -6,9 +6,9 @@ body {
   color: #1f2933;
 }
 
-/* ===== Header & Footer ===== */
+
 header, footer {
-  background: #0f766e; /* NEW MAIN COLOR */
+  background: #0f766e; 
   color: white;
   padding: 15px;
   text-align: center;
@@ -50,7 +50,7 @@ nav a:hover {
   text-decoration: underline;
 }
 
-/* ===== Buttons ===== */
+
 button {
   background: #14b8a6; /* ACCENT COLOR */
   color: white;
@@ -65,7 +65,7 @@ button:hover {
   background: #0f766e;
 }
 
-/* ===== Inputs ===== */
+
 input, textarea, select {
   width: 100%;
   padding: 10px;
@@ -79,7 +79,7 @@ textarea {
   resize: vertical;
 }
 
-/* ===== Chat ===== */
+
 .chat-left {
   background: #e5e7eb;
   padding: 10px 14px;
@@ -98,7 +98,50 @@ textarea {
   margin-left: auto;
 }
 
-/* ===== Links ===== */
+
 a {
   color: #0f766e;
+}
+
+.profile-container {
+  max-width: 700px;
+  margin: 40px auto;
+  text-align: center;
+}
+
+.profile-card {
+  padding: 20px;
+  border: 1px solid #ddd;
+  margin-bottom: 20px;
+}
+
+.avatar-circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #ccc;
+  margin: 0 auto 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-actions .profile-box {
+  background: #eee;
+  padding: 15px;
+  margin: 10px 0;
+}
+
+.profile-actions a {
+  text-decoration: none;
+  font-weight: bold;
+  color: #333;
+}
+
+.profile-edit button {
+  padding: 10px 20px;
+  background: #00bcd4;
+  color: white;
+  border: none;
+  cursor: pointer;
 }
