@@ -2,24 +2,53 @@ package site.studybuddy.web.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import site.studybuddy.web.model.Student;
+import site.studybuddy.web.model.VerificationToken;
 import site.studybuddy.web.repository.StudentRepository;
+import site.studybuddy.web.repository.VerificationTokenRepository;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
 public class StudentServiceImpl implements StudentService {
 
     private final StudentRepository studentRepository;
-
+    private final VerificationTokenRepository tokenRepository;
+    private final EmailServicelmpl emailService;
+    @Transactional
     @Override
     public Student registerStudent(Student student) {
         // password encoding here in the future
         student.setRegistrationDate(LocalDate.now());
         student.setVerified(false);
-        return studentRepository.save(student);
+        studentRepository.save(student);
+        String token = UUID.randomUUID().toString();
+        VerificationToken verificationToken = new VerificationToken(
+                token,
+                student,
+                LocalDateTime.now().plusMinutes(15)
+        );
+        String link = "http://localhost:8080/verify?token=" + token;
+        emailService.send(student.getEmail(), buildEmail(student.getUsername(), link));
+        tokenRepository.save(verificationToken);
+        return student;
+    }
+
+    public String buildEmail(String name, String link)
+    {
+        return """
+            <p>Hello %s,</p>
+            <p>Please verify your account by clicking the link below.
+               It will be active for the next 15 minutes.</p>
+            <p>%s</p>
+            <p>We're happy to have you on board!<br>
+               <strong>StudyBuddy Team</strong></p>
+    """.formatted(name, link);
     }
 
     @Override
