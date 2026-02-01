@@ -37,7 +37,9 @@ public class PrivateMessageController {
         }
 
         Student me = getCurrentStudent(authentication);
-        Message sent = messageService.sendMessage(me.getId(), req.recipientId, req.content);
+        Long meId = toLongId(me.getId());
+
+        Message sent = messageService.sendMessage(meId, req.recipientId, req.content);
         return ResponseEntity.ok(sent);
     }
 
@@ -45,13 +47,17 @@ public class PrivateMessageController {
     public ResponseEntity<List<Message>> conversation(@PathVariable Long otherUserId,
                                                       Authentication authentication) {
         Student me = getCurrentStudent(authentication);
-        return ResponseEntity.ok(messageService.getConversation(me.getId(), otherUserId));
+        Long meId = toLongId(me.getId());
+
+        return ResponseEntity.ok(messageService.getConversation(meId, otherUserId));
     }
 
     @GetMapping("/inbox")
     public ResponseEntity<List<Message>> inbox(Authentication authentication) {
         Student me = getCurrentStudent(authentication);
-        return ResponseEntity.ok(messageService.getInbox(me.getId()));
+        Long meId = toLongId(me.getId());
+
+        return ResponseEntity.ok(messageService.getInbox(meId));
     }
 
     private Student getCurrentStudent(Authentication authentication) {
@@ -61,5 +67,12 @@ public class PrivateMessageController {
 
         return studentService.findByEmail(authentication.getName())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
+    }
+
+    private Long toLongId(Integer id) {
+        if (id == null) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
+        }
+        return id.longValue();
     }
 }
