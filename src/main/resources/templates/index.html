@@ -20,6 +20,7 @@
 
 		<div sec:authorize="isAuthenticated()">
 			<form th:action="@{/posts/{id}/like(id=${post.getId()})}" method="post">
+				<input type="hidden" name="origin" th:value="@{/#post-{id}(id=${post.getId()})}">
 				<span th:text="${post.likes.size()}"></span>
 				<span th:if="${post.likes.size() == 1}">like</span>
 				<span th:unless="${post.likes.size() == 1}">likes</span>

@@ -27,7 +27,8 @@ public class ProfileController {
         }
 
         model.addAttribute("username", student.get().getUsername());
-        model.addAttribute("biography",student.get().getBiography());
+        model.addAttribute("registeredOn",student.get().getRegistrationDate());
+        model.addAttribute("verified",student.get().isVerified());
         return "profile";
     }
 

@@ -21,7 +21,7 @@ public class Post {
     private String title;
 
     @Column(nullable = false, length = 2000)
-    @Size(max = 2000)
+    @Size(max = 500)
     private String body;
 
     @ManyToOne

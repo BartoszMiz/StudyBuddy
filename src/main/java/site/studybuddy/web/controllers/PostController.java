@@ -186,6 +186,7 @@ public class PostController {
             return "redirect:/posts/" + id;
         }
 
+        likeRepository.deleteAllByPostId(post.get().getId());
         postRepository.delete(post.get());
         return "redirect:/";
     }

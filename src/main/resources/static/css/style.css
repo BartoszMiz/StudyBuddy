@@ -166,3 +166,7 @@ a {
   border: none;
   cursor: pointer;
 }
+
+.delete-btn {
+  float: right;
+}

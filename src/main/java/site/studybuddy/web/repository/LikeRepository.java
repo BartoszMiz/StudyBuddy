@@ -11,4 +11,5 @@ public interface LikeRepository extends JpaRepository<PostLike, Long> {
     boolean existsByPostIdAndAddedById(Long postId, Long studentId);
     void deleteByPostIdAndAddedById(Long postId, Long studentId);
     Set<PostLike> findByPostId(Long postId);
+    void deleteAllByPostId(Long postId);
 }

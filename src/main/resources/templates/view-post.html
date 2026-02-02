@@ -3,13 +3,16 @@
 <title>Study Buddy - View Post</title>
 
 <main class="container">
-	<h2 th:text="${post.title}"></h2>
-	<p><i th:text="${post.category.name}"></i></p>
-	<p th:text="${post.body}"></p>
+	<div style="float: left">
+		<h2 th:text="${post.title}"></h2>
+		<p><i th:text="${post.category.name}"></i></p>
+	</div>
 
-	<form sec:authorize="isAuthenticated()" th:if="${showDelete}" th:action="@{/posts/{id}/delete(id=${post.id})}" method="post">
+	<form class="delete-btn" sec:authorize="isAuthenticated()" th:if="${showDelete}" th:action="@{/posts/{id}/delete(id=${post.id})}" method="post">
 		<button type="submit">Delete</button>
 	</form>
+	<div style="clear: both"></div>
+	<p th:text="${post.body}"></p>
 
 	<div sec:authorize="isAuthenticated()">
 		<form th:action="@{/posts/{id}/like(id=${post.getId()})}" method="post">
