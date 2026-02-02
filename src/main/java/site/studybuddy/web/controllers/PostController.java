@@ -116,17 +116,21 @@ public class PostController {
             return "redirect:/";
         }
 
-        var student = studentRepository.findByUsername(principal.getName());
-        if (student.isEmpty()) {
+        if (principal == null) {
             model.addAttribute("showDelete", false);
             model.addAttribute("wasLiked", false);
         } else {
-            model.addAttribute("showDelete", post.get().getCreator().getUsername().equals(student.get().getUsername()));
-            var wasLiked = post.get().getLikes().stream()
-                    .anyMatch(like -> Objects.equals(like.getAddedBy().getUsername(), principal.getName()));
-            model.addAttribute("wasLiked", wasLiked);
+            var student = studentRepository.findByUsername(principal.getName());
+            if (student.isEmpty()) {
+                model.addAttribute("showDelete", false);
+                model.addAttribute("wasLiked", false);
+            } else {
+                model.addAttribute("showDelete", post.get().getCreator().getUsername().equals(student.get().getUsername()));
+                var wasLiked = post.get().getLikes().stream()
+                        .anyMatch(like -> Objects.equals(like.getAddedBy().getUsername(), principal.getName()));
+                model.addAttribute("wasLiked", wasLiked);
+            }
         }
-
 
         model.addAttribute("post", post.get());
         model.addAttribute("replyDto", new ReplyDto(post.get().getId(), null));
