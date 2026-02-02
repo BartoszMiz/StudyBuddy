@@ -3,10 +3,12 @@ package site.studybuddy.web.model;
 import jakarta.persistence.*;
 import lombok.*;
 import java.time.LocalDate;
+import java.util.List;
+import java.util.Set;
 
 @Entity
-@Table(name = "Student")
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
@@ -14,7 +16,7 @@ public class Student {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "Id")
-    private Integer id;
+    private Long id;
 
     @Column(name = "Email", unique = true, nullable = false)
     private String email;
@@ -36,4 +38,10 @@ public class Student {
 
     @Column(name = "ProfilePicUrl", length = 1000)
     private String profilePicUrl;
+
+    @OneToMany(mappedBy = "creator")
+    private Set<Post> createdPosts;
+
+    @OneToMany(mappedBy = "addedBy")
+    private Set<PostLike> likes;
 }

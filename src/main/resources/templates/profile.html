@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{_shared/layout :: layout(~{::title}, ~{::main})}">
+<title>Study Buddy - Profile</title>
+<main class="profile-container">
+	<section class="profile-card">
+		<div class="profile-avatar">
+			<div class="avatar-circle">Photo</div>
+		</div>
+
+		<h3 th:text="${username}"></h3>
+		<p class="profile-bio" th:text="${biography}"></p>
+	</section>
+
+</main>
+</html>

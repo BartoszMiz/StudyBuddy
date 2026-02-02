@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" th:replace="~{_shared/layout :: layout(~{::title}, ~{::main})}">
+<title>Study Buddy - View Post</title>
+
+<main class="container">
+	<h2 th:text="${post.title}"></h2>
+	<p><i th:text="${post.category.name}"></i></p>
+	<p th:text="${post.body}"></p>
+
+	<form sec:authorize="isAuthenticated()" th:if="${showDelete}" th:action="@{/posts/{id}/delete(id=${post.id})}" method="post">
+		<button type="submit">Delete</button>
+	</form>
+
+	<div sec:authorize="isAuthenticated()">
+		<form th:action="@{/posts/{id}/like(id=${post.getId()})}" method="post">
+			<input type="hidden" name="origin" th:value="@{/posts/{id}(id=${post.getId()})}">
+			<span th:text="${post.likes.size()}"></span>
+			<span th:if="${post.likes.size() == 1}">like</span>
+			<span th:unless="${post.likes.size() == 1}">likes</span>
+
+			<button type="submit" th:if="${wasLiked}">Unlike!</button>
+			<button type="submit" th:unless="${wasLiked}">Like!</button>
+		</form>
+	</div>
+
+	<p sec:authorize="isAnonymous()">
+		<span th:text="${post.likes.size()}"></span>
+		<span th:if="${post.likes.size() == 1}">like</span>
+		<span th:unless="${post.likes.size() == 1}">likes</span>
+	</p>
+
+	<h3>Replies</h3>
+	<div th:each="reply : ${post.replies}" class="comment">
+		<b th:text="${reply.creator.username}"></b><br>
+		<p th:text="${reply.body}"></p>
+
+	</div>
+
+	<form sec:authorize="isAuthenticated()" th:object="${replyDto}" th:action="@{/posts/{id}/reply(id=${post.id})}" method="post">
+		<input type="hidden" th:field="*{postId}" th:value="${post.id}">
+		<label>
+			Your reply
+			<textarea placeholder="Add reply" th:field="*{body}"></textarea>
+		</label>
+
+		<p class="error" th:errors="*{body}"></p>
+		<button type="submit">Send</button>
+	</form>
+</main>
+</html>

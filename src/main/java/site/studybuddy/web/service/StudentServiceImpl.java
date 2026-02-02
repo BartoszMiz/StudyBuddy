@@ -1,6 +1,8 @@
 package site.studybuddy.web.service;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import site.studybuddy.web.model.Student;
@@ -14,12 +16,20 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Service
-@RequiredArgsConstructor
 public class StudentServiceImpl implements StudentService {
-
     private final StudentRepository studentRepository;
     private final VerificationTokenRepository tokenRepository;
     private final EmailServicelmpl emailService;
+
+    @Value("${base-url}")
+    private String baseUrl;
+
+    public StudentServiceImpl(StudentRepository studentRepository, VerificationTokenRepository tokenRepository, EmailServicelmpl emailService) {
+        this.studentRepository = studentRepository;
+        this.tokenRepository = tokenRepository;
+        this.emailService = emailService;
+    }
+
     @Transactional
     @Override
     public Student registerStudent(Student student) {
@@ -33,7 +43,7 @@ public class StudentServiceImpl implements StudentService {
                 student,
                 LocalDateTime.now().plusMinutes(15)
         );
-        String link = "http://localhost:8080/verify?token=" + token;
+        String link = baseUrl + "/verify?token=" + token;
         emailService.send(student.getEmail(), buildEmail(student.getUsername(), link));
         tokenRepository.save(verificationToken);
         return student;
@@ -45,7 +55,7 @@ public class StudentServiceImpl implements StudentService {
             <p>Hello %s,</p>
             <p>Please verify your account by clicking the link below.
                It will be active for the next 15 minutes.</p>
-            <p>%s</p>
+            <p><a href="%s">Click here</a></p>
             <p>We're happy to have you on board!<br>
                <strong>StudyBuddy Team</strong></p>
     """.formatted(name, link);

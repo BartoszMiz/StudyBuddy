@@ -16,6 +16,9 @@ services:
       database:
         required: true
         condition: service_healthy
+      email:
+        required: true
+        condition: service_healthy
 
   database:
     image: mariadb:10.6
@@ -31,6 +34,18 @@ services:
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       start_period: 5s
+      interval: 5s
+      timeout: 5s
+      retries: 3
+
+  email:
+    image: mailhog/mailhog:v1.0.1
+    ports:
+      - "1025:1025" # SMTP
+      - "8025:8025" # WebUI
+    healthcheck:
+      test: ["CMD", "wget", "http://localhost:8025"]
+      start_period: 3s
       interval: 5s
       timeout: 5s
       retries: 3

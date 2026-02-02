@@ -1,11 +1,39 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Study Buddy</title>
-</head>
-<body>
-	<h1>Hello world!</h1>
-</body>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" th:replace="~{_shared/layout :: layout(~{::title}, ~{::main})}">
+<title>Study Buddy - Home</title>
+
+<main class="container">
+	<h2>Forum Posts</h2>
+	<a sec:authorize="isAuthenticated()" th:href="@{/posts/create}">
+		<button>New Post</button>
+	</a>
+
+	<div th:each="dto: ${postViews}" th:with="post=${dto.post()}" class="post" th:id="'post-' + ${post.getId()}">
+		<h3><a th:href="@{/posts/{id}(id=${post.getId()})}" th:text="${post.getTitle()}"></a></h3>
+		<p>
+			By <span th:text="${post.getCreator().getUsername()}"></span>
+			&mdash;
+			<span th:text="${post.replies.size()}"></span>
+			<span th:if="${post.replies.size() == 1}">reply</span>
+			<span th:unless="${post.replies.size() == 1}">replies</span>
+		</p>
+
+		<div sec:authorize="isAuthenticated()">
+			<form th:action="@{/posts/{id}/like(id=${post.getId()})}" method="post">
+				<span th:text="${post.likes.size()}"></span>
+				<span th:if="${post.likes.size() == 1}">like</span>
+				<span th:unless="${post.likes.size() == 1}">likes</span>
+
+				<button type="submit" th:if="${dto.wasLiked()}">Unlike!</button>
+				<button type="submit" th:unless="${dto.wasLiked()}">Like!</button>
+			</form>
+		</div>
+
+		<p sec:authorize="isAnonymous()">
+			<span th:text="${post.likes.size()}"></span>
+			<span th:if="${post.likes.size() == 1}">like</span>
+			<span th:unless="${post.likes.size() == 1}">likes</span>
+		</p>
+	</div>
+</main>
 </html>

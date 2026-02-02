@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" th:replace="~{_shared/layout :: layout(~{::title}, ~{::main})}">
+<title>Study Buddy - Create Post</title>
+
+<main class="container">
+	<h3>Create a New Post</h3>
+
+	<form th:action="@{/posts/create}" th:object="${post}" method="post">
+		<label>
+			Title <br>
+			<input type="text" placeholder="Post title" th:field="*{title}">
+		</label>
+		<p class="error" th:errors="*{title}"></p>
+
+		<label>
+			Category <br>
+			<select th:field="*{category}">
+				<option value="" disabled selected>Select category</option>
+				<option th:each="c: ${categories}" th:value="${c.name}" th:text="${c.name}"></option>
+			</select>
+		</label>
+		<p class="error" th:errors="*{category}"></p>
+
+		<label>
+			Content <br>
+			<textarea placeholder="Write your post..." th:field="*{body}"></textarea>
+		</label>
+		<p class="error" th:errors="*{body}"></p>
+
+		<button type="submit">Publish</button>
+	</form>
+</main>
+</html>

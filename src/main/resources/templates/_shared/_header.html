@@ -1,0 +1,13 @@
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="en">
+<header th:fragment="global-header">
+	<h2>Study Buddy</h2>
+	<nav>
+		<a th:href="@{/}">Home</a>
+<!--		<a sec:authorize="isAuthenticated()" th:href="@{/messages}">Messages</a>-->
+		<a sec:authorize="isAuthenticated()" th:href="@{/profile}">Profile</a>
+		<a sec:authorize="isAuthenticated()" th:href="@{/logout}">Log Out</a>
+		<a sec:authorize="isAnonymous()" th:href="@{/login}">Log In</a>
+		<a sec:authorize="isAnonymous()" th:href="@{/register}">Register</a>
+	</nav>
+</header>
+</html>

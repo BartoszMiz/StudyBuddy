@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<title>StudyBuddy - Login</title>
+	<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<main>
+	<div class="container">
+		<h2>Login</h2>
+		<form th:action="@{/login}" method="post">
+			<label>
+				Username
+				<input name="username" type="text" placeholder="CoolDude95" required>
+			</label>
+			<label>
+				Password
+				<input name="password" type="password" placeholder="Password" required>
+			</label>
+
+			<div th:if="${param.error}">
+				<p class="error">Invalid credentials</p>
+			</div>
+			<button type="submit">Log in</button>
+		</form>
+	</div>
+</main>
+</body>
+</html>
