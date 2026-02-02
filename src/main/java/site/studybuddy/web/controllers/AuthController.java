@@ -108,6 +108,6 @@ public class AuthController {
                 // TODO: return "some page with the info link is expired?";
             }
         }
-        return "/index";
+        return "redirect:/index";
     }
 }
